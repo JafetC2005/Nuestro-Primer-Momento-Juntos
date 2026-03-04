@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* 1. CONFIGURACIÓN DEL FONDO Y CUERPO */
+body {
+    width: 100vw;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #eafdfc 0%, #bde4ff 100%);
+    background-attachment: fixed;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* 2. TÍTULO SUPERIOR */
+.header-pagina {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header-pagina h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(35px, 8vw, 55px);
+    color: #222;
+    margin: 0;
+}
+
+.linea-decorativa {
+    height: 4px;
+    width: 80px;
+    background-color: #5E17EB;
+    margin: 5px auto;
+    border-radius: 10px;
+}
+
+/* 3. ESTRUCTURA DEL CARRUSEL */
+.carrusel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95%;
+    max-width: 1200px;
+}
+
+.imagenes-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.1);
+}
+
+.carrusel-inner {
+    display: flex;
+    height: 100%;
+    transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.slide {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 4. TARJETAS DE MEDIA */
+.media-item {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    background-color: #000;
+}
+
+.img-doble {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* 5. CUADRO DE TEXTO (AJUSTADO: PEQUEÑO ABAJO, GRANDE AL CENTRO) */
+.texto {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%); 
+    
+    /* TAMAÑO INICIAL PEQUEÑO */
+    width: auto;
+    min-width: 150px;
+    max-width: 250px;
+    padding: 10px 20px; /* Menos padding abajo */
+    
+    background: rgba(63, 106, 138, 0.4);
+    backdrop-filter: blur(15px);
+    border-radius: 50px; /* Más redondeado abajo, tipo cápsula */
+    color: white;
+    text-align: center;
+    box-sizing: border-box;
+    
+    transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+    z-index: 5;
+    pointer-events: none; 
+    overflow: hidden; /* Corta el contenido que no cabe */
+}
+
+.texto h3 {
+    margin: 0;
+    font-size: 18px; /* Título más discreto abajo */
+    transition: all 0.8s ease;
+}
+
+.texto p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 0; /* Colapsado abajo */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* EFECTO HOVER: EL CUADRO SE EXPANDE Y SUBE */
+.media-item:hover .texto {
+    background: rgba(63, 106, 138, 0.9);
+    
+    bottom: auto; 
+    top: 50%; 
+    transform: translate(-50%, -50%); 
+    
+    width: 85%;
+    max-width: 320px;
+    padding: 25px;
+    border-radius: 25px; /* Menos redondeado al ser grande */
+}
+
+.media-item:hover .texto h3 {
+    font-size: 22px;
+}
+
+.media-item:hover .texto p {
+    line-height: 1.4; /* Recupera su altura natural */
+    opacity: 1;
+    visibility: visible;
+    margin-top: 12px;
+}
+
+.media-item:hover .img-doble {
+    transform: scale(1.05);
+}
+
+/* 6. NAVEGACIÓN Y PUNTOS */
+.atras, .adelante { 
+    cursor: pointer; 
+    padding: 15px; 
+    transition: transform 0.3s ease;
+}
+
+.atras:hover, .adelante:hover {
+    transform: scale(1.2);
+}
+
+.puntos { 
+    display: flex; 
+    gap: 12px; 
+    margin-top: 15px; 
+}
+
+.puntos p { 
+    font-size: 45px; 
+    color: rgba(0,0,0,0.2); 
+    margin: 0; 
+    cursor: pointer;
+    transition: color 0.5s ease;
+}
+
+.puntos .bold { 
+    color: #5E17EB; 
+}
+
+/* 7. RESPONSIVE */
+@media (max-width: 768px) {
+    .media-item:nth-child(2) { 
+        display: none; 
+    }
+    .texto {
+        min-width: 120px;
+    }
+}
